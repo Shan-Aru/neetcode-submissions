@@ -1,0 +1,23 @@
+class Solution {
+public:
+    void reverse(vector<int>&arr){
+        int left=0;
+        int right=arr.size()-1;
+        while(left<right){
+            swap(arr[left],arr[right]);
+            left++;
+            right--;
+        }
+    }
+    void rotate(vector<vector<int>>& matrix) {
+        int n=matrix.size();
+        for(int i=0;i<n;i++){
+            for(int j=i+1;j<n;j++){
+                swap(matrix[i][j],matrix[j][i]);
+            }
+        }
+        for (auto& row :matrix){
+            reverse(row);
+        }
+    }
+};
